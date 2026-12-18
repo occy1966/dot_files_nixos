@@ -30,12 +30,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FortiClient VPN (IPsec/SSL with SAML SSO) — https://github.com/jplana/forticlient-nixos
-    forticlient-nixos = {
-      url = "github:jplana/forticlient-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Nixdatifier — NixOS generations/flake-updates tray, standalone app (window + tray icon).
     nixdatifier = {
       url = "github:Muddyblack/nixdatifier";
@@ -43,7 +37,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, dms, dank-greeter, copilot-cli-flake, nix-graph, forticlient-nixos, nixdatifier, ... }:
+  outputs = { self, nixpkgs, home-manager, dms, dank-greeter, copilot-cli-flake, nix-graph, nixdatifier, ... }:
     let
       system = "x86_64-linux";
       # nixpkgs.* settings applied via the ordinary nixpkgs module (no specialArgs.pkgs,
@@ -84,7 +78,6 @@
           ./hosts/NIXOCCY/configuration.nix
           dms.nixosModules.default
           dank-greeter.nixosModules.default
-          forticlient-nixos.nixosModules.forticlient
           home-manager.nixosModules.home-manager
           ({ pkgs, ... }: {
             home-manager = {
